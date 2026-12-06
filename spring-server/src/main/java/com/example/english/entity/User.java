@@ -16,5 +16,7 @@ public class User {
     private String password;
     private String nickname;
     private Integer coin;
+    /** 1 正常 0 禁用 */
+    private Integer status;
     private LocalDateTime createdAt;
 }

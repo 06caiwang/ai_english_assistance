@@ -86,6 +86,9 @@ public class AuthService {
         if (user == null || !encoder.matches(req.password(), user.getPassword())) {
             throw new BizException("用户名或密码错误");
         }
+        if (user.getStatus() != null && user.getStatus() == 0) {
+            throw new BizException("账号已被禁用，请联系管理员");
+        }
         return buildAuth(user);
     }
 

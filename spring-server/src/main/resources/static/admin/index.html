@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>英语学习 · 管理端</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<!-- ========== 登录 ========== -->
+<section id="loginView" class="login-wrap">
+    <div class="login-card">
+        <div class="brand-mark">📚</div>
+        <h1 class="hand">英语学习 · 管理端</h1>
+        <p class="muted">账号、学习数据与 AI 记录，都在这里</p>
+
+        <label class="field">
+            <span>管理员账号</span>
+            <input id="adminUser" type="text" autocomplete="username" placeholder="admin">
+        </label>
+        <label class="field">
+            <span>密码</span>
+            <input id="adminPass" type="password" autocomplete="current-password" placeholder="请输入密码">
+        </label>
+
+        <button id="loginBtn" class="btn primary block">进入控制台</button>
+        <p id="loginMsg" class="msg"></p>
+    </div>
+</section>
+
+<!-- ========== 控制台 ========== -->
+<section id="appView" class="app hidden">
+    <aside class="sidebar">
+        <div class="side-brand">
+            <span class="brand-mark sm">📚</span>
+            <div>
+                <div class="hand side-title">管理端</div>
+                <div class="muted xs">english · admin</div>
+            </div>
+        </div>
+        <nav class="nav">
+            <button class="nav-item active" data-tab="overview">概览</button>
+            <button class="nav-item" data-tab="users">账号管理</button>
+            <button class="nav-item" data-tab="records">AI 记录</button>
+        </nav>
+        <div class="side-foot">
+            <span id="adminName" class="muted xs"></span>
+            <button id="logoutBtn" class="link-btn">退出</button>
+        </div>
+    </aside>
+
+    <main class="main">
+        <!-- 概览 -->
+        <div id="tab-overview" class="tab">
+            <header class="page-head">
+                <h2 class="hand">概览</h2>
+                <span class="muted xs" id="refreshHint">数据每 30 秒自动刷新</span>
+            </header>
+
+            <div class="cards" id="statCards"></div>
+
+            <div class="panel">
+                <div class="panel-head">
+                    <h3>近 7 日新增用户</h3>
+                </div>
+                <div id="trend" class="trend"></div>
+            </div>
+        </div>
+
+        <!-- 账号 -->
+        <div id="tab-users" class="tab hidden">
+            <header class="page-head">
+                <h2 class="hand">账号管理</h2>
+                <div class="tools">
+                    <input id="userSearch" type="search" placeholder="搜索用户名或昵称">
+                    <button id="userSearchBtn" class="btn ghost">搜索</button>
+                </div>
+            </header>
+
+            <div class="panel">
+                <table class="table">
+                    <thead>
+                    <tr>
+                        <th>ID</th><th>用户名</th><th>昵称</th><th>金币</th>
+                        <th>等级</th><th>饥饿</th><th>已学</th><th>正确率</th>
+                        <th>连续</th><th>状态</th><th>注册时间</th><th>操作</th>
+                    </tr>
+                    </thead>
+                    <tbody id="userRows"></tbody>
+                </table>
+                <div class="pager">
+                    <button class="btn ghost sm" id="userPrev">上一页</button>
+                    <span id="userPageInfo" class="muted xs"></span>
+                    <button class="btn ghost sm" id="userNext">下一页</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI 记录 -->
+        <div id="tab-records" class="tab hidden">
+            <header class="page-head">
+                <h2 class="hand">AI 记录</h2>
+                <div class="tools">
+                    <div class="seg" id="recordSeg">
+                        <button class="seg-item active" data-type="translate">单词翻译</button>
+                        <button class="seg-item" data-type="essay">作文打分</button>
+                        <button class="seg-item" data-type="generate">作文生成</button>
+                    </div>
+                    <input id="recordSearch" type="search" placeholder="按用户名筛选">
+                    <button id="recordSearchBtn" class="btn ghost">筛选</button>
+                </div>
+            </header>
+
+            <div class="panel">
+                <table class="table">
+                    <thead>
+                    <tr><th style="width:160px">类型</th><th>标题</th><th>内容摘要</th><th style="width:150px">时间</th></tr>
+                    </thead>
+                    <tbody id="recordRows"></tbody>
+                </table>
+                <div class="pager">
+                    <button class="btn ghost sm" id="recordPrev">上一页</button>
+                    <span id="recordPageInfo" class="muted xs"></span>
+                    <button class="btn ghost sm" id="recordNext">下一页</button>
+                </div>
+            </div>
+        </div>
+    </main>
+</section>
+
+<!-- ========== 弹窗 ========== -->
+<div id="modal" class="modal hidden">
+    <div class="modal-card">
+        <h3 id="modalTitle">标题</h3>
+        <p id="modalDesc" class="muted xs"></p>
+        <input id="modalInput" type="text">
+        <div class="modal-actions">
+            <button id="modalCancel" class="btn ghost">取消</button>
+            <button id="modalOk" class="btn primary">确定</button>
+        </div>
+    </div>
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>

@@ -22,6 +22,9 @@ class LoginActivity : AppCompatActivity() {
         setContentView(b.root)
 
         b.btnSubmit.setOnClickListener { submit() }
+        b.tvGoRegister.setOnClickListener {
+            startActivity(Intent(this, RegisterActivity::class.java))
+        }
 
         // 有本地 token 时先静默校验一次：有效才跳首页。
         // 直接"有 token 就跳"会在 token 失效时形成 401 → 登录页 → 自动跳回 → 401 的死循环。

@@ -51,7 +51,10 @@ cd ..
 cd android-app && ./gradlew installDebug
 ```
 
-演示账号：`demo01 / demo2026`（**单账号，App 不提供注册入口**）。没有 API Key 也能跑——`python-ai` 会自动切 Mock 模型。
+演示账号：`demo01 / demo2026`；也可以在登录页点「去注册」创建新账号（自带初始金币、宠物与新手食物）。没有 API Key 也能跑——`python-ai` 会自动切 Mock 模型。
+管理端：浏览器打开 `http://localhost:8080/admin/`，默认账号 `admin / Admin@2026`
+（首次启动自动创建；`application.yml` 里 `app.admin.*` 可改，改完需清空 admin 表才会重新种子）。
+
 跑完测试想恢复初始状态：`mysql -u root english_app < db/reset_demo.sql`。
 
 ## 测试
@@ -75,6 +78,8 @@ cd android-app && ./gradlew installDebug
 | P3 | 作文打分 rubric + 扣分明细；作文生成（第二张 LangGraph 图） | ✅ 已完成 |
 | P4 | 主题 B 令牌、手写体、容器色统一、首页留白重排 | ✅ 已完成 |
 | P5 | 历史记录（单词查询 / 作文打分 / 作文生成，含去重与分页） | ✅ 已完成 |
+| P6 | 用户注册（自动建宠物、送初始金币与新手食物） | ✅ 已完成 |
+| P7 | 管理端（账号管理、AI 记录、数据概览，独立管理员鉴权） | ✅ 已完成 |
 
 ## 文档入口
 
